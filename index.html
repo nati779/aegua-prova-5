@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AEGUA New Club – Serate che restano nella memoria. Il club più esclusivo della città.">
+  <meta property="og:title" content="AEGUA New Club – Emozioni che non dimentichi">
+  <meta property="og:description" content="Trap Night, Pop Invasion, Supremo e molto altro. Prenota il tuo posto.">
+  <meta name="theme-color" content="#000000">
+  <title>AEGUA New Club</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="assets/style.css">
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14/dist/gsap.min.js" onload="window._onGSAPReady && window._onGSAPReady()"></script>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════
+     CUSTOM CURSOR
+════════════════════════════════════════════════════════════ -->
+<div id="cursor" aria-hidden="true"></div>
+
+<!-- ════════════════════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════════════════ -->
+<header id="navbar" role="banner">
+  <div class="nav-logo">
+    <!-- Logo farfalla SVG – ali separate per animazione -->
+    <svg width="32" height="28" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Ala sinistra -->
+      <g id="nav-wing-left" style="transform-origin:60px 50px">
+        <path d="M60 47 C52 36 26 14 6 10 C12 28 30 40 55 52 Z" fill="white" opacity="0.96"/>
+        <path d="M60 53 C44 58 18 70 10 88 C26 78 46 64 60 58 Z" fill="white" opacity="0.72"/>
+      </g>
+      <!-- Ala destra -->
+      <g id="nav-wing-right" style="transform-origin:60px 50px; transform:scaleX(-1) translateX(-120px)">
+        <path d="M60 47 C52 36 26 14 6 10 C12 28 30 40 55 52 Z" fill="white" opacity="0.96"/>
+        <path d="M60 53 C44 58 18 70 10 88 C26 78 46 64 60 58 Z" fill="white" opacity="0.72"/>
+      </g>
+      <!-- Corpo -->
+      <ellipse cx="60" cy="50" rx="2.2" ry="7" fill="white" opacity="0.88"/>
+    </svg>
+    <span class="nav-logo-text">AEGUA</span>
+  </div>
+
+  <nav id="nav-links" class="nav-links" aria-label="Navigazione principale">
+    <a href="#serate">Serate</a>
+    <a href="#contatti">Contatti</a>
+    <a href="#prenota">Info</a>
+    <a href="#prenota" class="nav-cta">Lista / VIP</a>
+  </nav>
+
+  <button id="nav-toggle" class="nav-toggle" aria-label="Menu" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<!-- ════════════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════════ -->
+<section id="hero" aria-label="AEGUA New Club – Hero">
+  <!-- Scanline effect -->
+  <div class="scanline-wrap" aria-hidden="true"></div>
+
+  <!-- Giant ghost text bg -->
+  <span class="hero-bg-text" aria-hidden="true">AEGUA</span>
+
+  <!-- Animated butterfly -->
+  <div id="butterfly-wrap" aria-hidden="true">
+    <svg id="butterfly-svg" viewBox="0 0 240 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!--
+        Farfalla geometrica stilizzata.
+        Due path separati per ala sx e dx con transform-origin al corpo centrale.
+        scaleX invertito per l'ala destra crea il battito speculare.
+      -->
+
+      <!-- ALA SINISTRA (sup + inf) -->
+      <g id="wing-left" style="transform-origin: 120px 100px">
+        <!-- Ala superiore sinistra – affilata verso alto-sinistra -->
+        <path
+          d="M120 95
+             C 108 80, 72 48, 14 34
+             C 22 54, 52 72, 92 88
+             C 102 92, 113 95, 120 98 Z"
+          fill="white"
+          opacity="0.97"
+        />
+        <!-- Ala inferiore sinistra – più piccola, punta basso-sinistra -->
+        <path
+          d="M120 103
+             C 100 110, 56 126, 36 150
+             C 56 138, 88 120, 120 112 Z"
+          fill="white"
+          opacity="0.70"
+        />
+        <!-- Nervatura sottile -->
+        <path
+          d="M120 98 C 96 82, 56 56, 16 38"
+          stroke="black" stroke-width="1" opacity="0.18" fill="none"
+        />
+      </g>
+
+      <!-- ALA DESTRA (specchio dell'ala sinistra tramite scaleX=-1) -->
+      <g id="wing-right" style="transform-origin: 120px 100px; transform: scaleX(-1) translateX(-240px)">
+        <path
+          d="M120 95
+             C 108 80, 72 48, 14 34
+             C 22 54, 52 72, 92 88
+             C 102 92, 113 95, 120 98 Z"
+          fill="white"
+          opacity="0.97"
+        />
+        <path
+          d="M120 103
+             C 100 110, 56 126, 36 150
+             C 56 138, 88 120, 120 112 Z"
+          fill="white"
+          opacity="0.70"
+        />
+        <path
+          d="M120 98 C 96 82, 56 56, 16 38"
+          stroke="black" stroke-width="1" opacity="0.18" fill="none"
+        />
+      </g>
+
+      <!-- Corpo centrale -->
+      <ellipse cx="120" cy="100" rx="3.5" ry="12" fill="white" opacity="0.9"/>
+      <!-- Antenne -->
+      <path d="M118 88 C 114 78, 108 70, 104 64" stroke="white" stroke-width="1.2" opacity="0.45" fill="none" stroke-linecap="round"/>
+      <path d="M122 88 C 126 78, 132 70, 136 64" stroke="white" stroke-width="1.2" opacity="0.45" fill="none" stroke-linecap="round"/>
+      <circle cx="104" cy="63" r="2" fill="white" opacity="0.4"/>
+      <circle cx="136" cy="63" r="2" fill="white" opacity="0.4"/>
+    </svg>
+  </div>
+
+  <!-- Hero text content -->
+  <div class="hero-content">
+    <h1 class="hero-headline hero-enter hero-enter-1">AEGUA</h1>
+    <p class="hero-sub hero-enter hero-enter-2">NEW CLUB &nbsp;—&nbsp; Emozioni che non dimentichi</p>
+    <div class="hero-cta-wrap hero-enter hero-enter-3">
+      <a href="#serate" class="btn-primary">Scopri le serate</a>
+      <a href="#contatti" class="btn-ghost">Dove siamo →</a>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint" aria-hidden="true">
+    <span class="scroll-hint-text">Scroll</span>
+    <div class="scroll-hint-line"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     SERATE
+════════════════════════════════════════════════════════════ -->
+<section id="serate" aria-label="Le nostre serate">
+  <div style="max-width:1200px; margin:0 auto">
+
+    <div class="serate-header">
+      <div>
+        <p class="section-label reveal">In programma</p>
+        <h2 class="section-title reveal">
+          Serate che restano<br>
+          <em>nella memoria</em>
+        </h2>
+      </div>
+      <p class="serate-desc reveal">
+        Ogni serata è un mondo a sé.
+        Curiamo ogni dettaglio perché tu
+        ricordi solo le emozioni.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Grid renderizzata via JS -->
+  <div id="serate-grid" class="serate-grid" role="list" aria-label="Lista serate"></div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     CONTATTI
+════════════════════════════════════════════════════════════ -->
+<section id="contatti" aria-label="Contatti">
+  <div class="contatti-inner">
+
+    <p class="section-label reveal">Chiamaci</p>
+    <h2 class="section-title reveal" style="margin-bottom:40px">
+      Siamo qui<br>
+      <em>per te</em>
+    </h2>
+
+    <div class="contatti-grid">
+      <div class="contatto-card reveal">
+        <p class="contatto-label">Prenotazioni &amp; Lista</p>
+        <a href="tel:+393331234567" class="contatto-numero">+39 333 123 4567</a>
+        <p class="contatto-desc">Lista / VIP / Gruppi e tavoli</p>
+      </div>
+      <div class="contatto-card reveal">
+        <p class="contatto-label">Info serate &amp; artisti</p>
+        <a href="tel:+393337654321" class="contatto-numero">+39 333 765 4321</a>
+        <p class="contatto-desc">Programma, line-up e orari</p>
+      </div>
+      <div class="contatto-card reveal">
+        <p class="contatto-label">Direzione &amp; partnership</p>
+        <a href="tel:+390212345678" class="contatto-numero">+39 02 1234 5678</a>
+        <p class="contatto-desc">Eventi privati, brand, PR</p>
+      </div>
+    </div>
+
+    <div class="location-bar reveal">
+      <span>Via della Notte 8, Milano</span>
+      <span>Aperto Ven – Sab – Dom</span>
+      <span style="margin-left:auto">
+        <a href="https://instagram.com" target="_blank" rel="noopener"
+           style="color:rgba(255,255,255,0.28);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;transition:color .3s"
+           onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.28)'">
+          @aegua.club
+        </a>
+      </span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     INFO / PRENOTA (sezione extra)
+════════════════════════════════════════════════════════════ -->
+<section id="prenota" style="border-top:1px solid rgba(255,255,255,0.06)" aria-label="Come prenotare">
+  <div style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start">
+
+    <div class="reveal">
+      <p class="section-label">Come funziona</p>
+      <h2 class="section-title" style="margin-bottom:32px">
+        Riserva il<br>
+        <em>tuo posto</em>
+      </h2>
+      <p style="font-size:13px;color:rgba(255,255,255,0.42);line-height:1.9;max-width:340px;margin-bottom:32px">
+        Clicca su qualsiasi serata per vedere tutti i dettagli e prenotare
+        direttamente su WhatsApp con un messaggio già pronto. Riceverai
+        conferma entro 24 ore.
+      </p>
+
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:flex-start;gap:16px">
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:rgba(255,255,255,0.15);line-height:1">01</span>
+          <div>
+            <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:4px">Scegli la serata</p>
+            <p style="font-size:12px;color:rgba(255,255,255,0.42)">Clicca sulla card per tutti i dettagli</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:16px">
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:rgba(255,255,255,0.15);line-height:1">02</span>
+          <div>
+            <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:4px">Compila il form</p>
+            <p style="font-size:12px;color:rgba(255,255,255,0.42)">Nome, persone, eventuali note</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:16px">
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:rgba(255,255,255,0.15);line-height:1">03</span>
+          <div>
+            <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:4px">Invia su WhatsApp</p>
+            <p style="font-size:12px;color:rgba(255,255,255,0.42)">Il messaggio è già pronto, confermi tu</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="border:1px solid rgba(255,255,255,0.08);padding:40px">
+      <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:24px">— Info generali</p>
+
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div style="border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:16px">
+          <p style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:6px">Lista gratuita</p>
+          <p style="font-size:13px;color:rgba(255,255,255,0.65)">Entro la mezzanotte, con prenotazione anticipata</p>
+        </div>
+        <div style="border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:16px">
+          <p style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:6px">Tavoli VIP</p>
+          <p style="font-size:13px;color:rgba(255,255,255,0.65)">Con minimo consumazione. Scrivici per offerta personalizzata</p>
+        </div>
+        <div style="border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:16px">
+          <p style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:6px">Gruppi & compleanni</p>
+          <p style="font-size:13px;color:rgba(255,255,255,0.65)">Pacchetti dedicati. Contattaci prima della serata</p>
+        </div>
+        <div>
+          <p style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:6px">Dress code</p>
+          <p style="font-size:13px;color:rgba(255,255,255,0.65)">Verificato all'ingresso. Rispettare è rispettarsi</p>
+        </div>
+      </div>
+
+      <a href="#serate"
+        class="btn-primary"
+        style="display:block;text-align:center;margin-top:32px;text-decoration:none">
+        Vedi le serate →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════════ -->
+<footer role="contentinfo">
+  <div class="footer-brand">
+    <!-- Logo mini -->
+    <svg width="22" height="18" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+      <g style="transform-origin:60px 50px">
+        <path d="M60 47 C52 36 26 14 6 10 C12 28 30 40 55 52 Z" fill="rgba(255,255,255,0.3)"/>
+        <path d="M60 53 C44 58 18 70 10 88 C26 78 46 64 60 58 Z" fill="rgba(255,255,255,0.2)"/>
+      </g>
+      <g style="transform-origin:60px 50px;transform:scaleX(-1) translateX(-120px)">
+        <path d="M60 47 C52 36 26 14 6 10 C12 28 30 40 55 52 Z" fill="rgba(255,255,255,0.3)"/>
+        <path d="M60 53 C44 58 18 70 10 88 C26 78 46 64 60 58 Z" fill="rgba(255,255,255,0.2)"/>
+      </g>
+      <ellipse cx="60" cy="50" rx="2" ry="6" fill="rgba(255,255,255,0.3)"/>
+    </svg>
+    <span class="footer-brand-text">AEGUA NEW CLUB · MILANO</span>
+  </div>
+
+  <p class="footer-copy">
+    © <span id="year"></span> AEGUA. Tutti i diritti riservati.
+  </p>
+
+  <p class="footer-legal">Vietato ai minori di 18 anni</p>
+</footer>
+
+<!-- ════════════════════════════════════════════════════════════
+     MODAL OVERLAY
+════════════════════════════════════════════════════════════ -->
+<div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Dettagli serata">
+  <div id="modal"></div>
+</div>
+
+<!-- Main JS -->
+<script src="assets/script.js"></script>
+
+<!-- Inline: year + prenota section responsive -->
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Responsive #prenota grid
+  function fixPrenotaGrid() {
+    const section = document.querySelector('#prenota > div');
+    if (!section) return;
+    if (window.innerWidth < 900) {
+      section.style.gridTemplateColumns = '1fr';
+      section.style.gap = '40px';
+    } else {
+      section.style.gridTemplateColumns = '1fr 1fr';
+      section.style.gap = '80px';
+    }
+  }
+  fixPrenotaGrid();
+  window.addEventListener('resize', fixPrenotaGrid);
+
+  // Nav toggle accessibility
+  const toggle = document.getElementById('nav-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', !expanded);
+    });
+  }
+</script>
+
+</body>
+</html>
